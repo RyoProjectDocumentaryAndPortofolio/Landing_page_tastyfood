@@ -1,0 +1,129 @@
+/* =====================================================================
+   public/css/layout.css  —  Bagian yang SAMA di semua halaman
+   Isi: 0. Variabel & Reset | 1. Komponen umum | 2. Banner + Navbar | 3. Footer
+   ===================================================================== */
+
+
+/* ============ 0. VARIABEL & RESET ============ */
+:root {
+    --warna-utama: #000;
+    --warna-teks: #222;
+    --warna-latar: #f4f4f4;
+    --warna-putih: #fff;
+    --warna-aksen: #f5a800;
+    --warna-footer: #111;
+    --font-judul: 'Montserrat', sans-serif;
+    --font-isi: 'Poppins', sans-serif;
+    --radius: 12px;
+    --bayangan: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-isi); color: var(--warna-teks); line-height: 1.6; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+
+/* ============ 1. KOMPONEN UMUM ============ */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.section-title {
+    font-family: var(--font-judul);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+.section-title--kiri { text-align: left; }
+
+.btn {
+    display: inline-block;
+    background: var(--warna-utama);
+    color: var(--warna-putih);
+    font-family: var(--font-judul);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 18px 50px;
+    transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.8; }
+
+a:focus-visible,
+button:focus-visible { outline: 3px solid var(--warna-aksen); outline-offset: 2px; }
+
+
+/* ============ 2. BANNER + NAVBAR ============ */
+.banner {
+    min-height: 400px;
+    color: var(--warna-putih);
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url('../images/bg-banner.jpg') center / cover no-repeat;
+    background-color: #1b2330;   /* cadangan kalau gambar belum ada */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 60px;
+}
+.navbar__logo { font-family: var(--font-judul); font-size: 32px; font-weight: 800; }
+.navbar__menu { display: flex; gap: 32px; }
+.navbar__menu a { font-family: var(--font-judul); font-size: 14px; text-transform: uppercase; }
+.navbar__menu a:hover,
+.navbar__menu a.active { text-decoration: underline; text-underline-offset: 6px; }
+
+.banner__title {
+    font-family: var(--font-judul);
+    font-size: 56px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-top: 110px;
+    padding-bottom: 60px;
+}
+
+
+/* ============ 3. FOOTER ============ */
+.footer { background: var(--warna-footer); color: var(--warna-putih); padding: 70px 0 20px; }
+
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap: 32px; }
+.footer__brand { font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+.footer__about p { font-size: 12px; max-width: 340px; }
+
+.footer__social { display: flex; gap: 12px; margin-top: 24px; }
+.footer__social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1877f2;
+}
+.footer__social a:last-child { background: #1da1f2; }
+
+.footer__heading { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+.footer__col li { font-size: 12px; margin-bottom: 14px; }
+.footer__col a:hover { text-decoration: underline; }
+.footer__contact i { width: 24px; }
+.footer__copy { text-align: center; font-size: 10px; margin-top: 60px; }
+
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 992px) {
+    .navbar { flex-wrap: wrap; gap: 20px; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+    .banner__title { font-size: 38px; margin-top: 60px; }
+    .navbar__menu { flex-wrap: wrap; gap: 16px; }
+    .footer__grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+}

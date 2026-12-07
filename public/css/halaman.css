@@ -1,0 +1,224 @@
+/* =====================================================================
+   public/css/halaman.css  —  Isi halaman Berita, Tentang, Galeri, Kontak
+   Daftar isi:
+   1. Umum            4. Galeri (slider + card galeri)
+   2. Berita          5. Kontak
+   3. Tentang         6. Responsive
+   ===================================================================== */
+
+
+/* ============ 1. UMUM ============ */
+.kosong { grid-column: 1 / -1; text-align: center; color: #888; padding: 40px 0; }
+
+
+/* ============ 2. BERITA ============ */
+
+/* --- Berita utama (foto kiri, teks kanan) --- */
+.berita-utama { background: var(--warna-latar); padding: 90px 0; }
+.berita-utama__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.berita-utama__img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+}
+.berita-utama__judul {
+    font-family: var(--font-judul);
+    font-size: 26px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+.berita-utama__teks p { font-size: 14px; margin-bottom: 30px; }
+
+/* --- Berita lainnya (grid 4 kolom) --- */
+.berita-lain { padding: 80px 0 90px; }
+.berita-lain__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* --- CARD BERITA --- */
+.berita-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--warna-putih);
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+    overflow: hidden;
+}
+.berita-card__img { width: 100%; height: 160px; object-fit: cover; }
+.berita-card__body { padding: 18px 20px 0; }
+.berita-card__title {
+    font-family: var(--font-judul);
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.berita-card__text { font-size: 12px; }
+.berita-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding: 16px 20px;
+}
+.berita-card__link { font-size: 12px; color: var(--warna-aksen); }
+.berita-card__link:hover { text-decoration: underline; }
+.berita-card__more { color: #999; }
+
+
+/* ============ 3. TENTANG ============ */
+.tentang { padding: 100px 0; background: var(--warna-putih); }
+.tentang--abu { background: var(--warna-latar); }
+
+.tentang__row { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.tentang__judul {
+    font-family: var(--font-judul);
+    font-size: 26px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+.tentang__teks p { font-size: 14px; margin-bottom: 20px; }
+.tentang__teks p.tentang__tebal { font-weight: 600; }
+
+.tentang__foto img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+}
+.tentang__foto--dua { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tentang__foto--dua img { height: 430px; }
+.tentang__foto--pendek img { height: 290px; }
+.tentang__foto--satu img { height: 290px; }
+
+
+/* ============ 4. GALERI ============ */
+
+/* --- Slider (foto besar) --- */
+.galeri-slider { background: var(--warna-latar); padding: 80px 0; }
+.slider { position: relative; }
+.slider__img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+}
+.slider__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--warna-putih);
+    box-shadow: var(--bayangan);
+    font-size: 18px;
+    cursor: pointer;
+}
+.slider__btn--kiri  { left: -26px; }
+.slider__btn--kanan { right: -26px; }
+
+/* --- Grid foto (4 kolom) --- */
+.galeri-grid-wrap { padding: 90px 0 100px; }
+.galeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* --- CARD GALERI --- */
+.galeri-card {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+    overflow: hidden;
+    cursor: pointer;
+}
+.galeri-card__img { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ============ 5. KONTAK ============ */
+
+/* --- Form --- */
+.kontak-form { padding: 90px 0 80px; }
+.kontak-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kontak-form__kiri { display: flex; flex-direction: column; gap: 12px; }
+
+.kontak-form input,
+.kontak-form textarea {
+    width: 100%;
+    padding: 28px 22px;
+    border: 2px solid #777;
+    border-radius: var(--radius);
+    font-family: var(--font-isi);
+    font-size: 13px;
+}
+.kontak-form textarea { height: 100%; min-height: 200px; resize: vertical; }
+
+.kontak-form__kirim {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 26px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--warna-utama);
+    color: var(--warna-putih);
+    font-family: var(--font-judul);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.kontak-form__kirim:hover { opacity: 0.85; }
+
+.alert { padding: 14px 20px; border-radius: var(--radius); margin-bottom: 24px; font-size: 14px; }
+.alert--sukses { background: #e6f6ea; color: #1f7a3a; }
+
+/* --- Info kontak (3 ikon bulat) --- */
+.kontak-info { padding: 30px 0 100px; }
+.kontak-info__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.kontak-info__ikon {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--warna-utama);
+    color: var(--warna-putih);
+    font-size: 34px;
+}
+.kontak-info__item h3 { font-family: var(--font-judul); font-size: 20px; text-transform: uppercase; }
+
+/* --- Peta --- */
+.kontak-peta { background: var(--warna-latar); padding: 80px 0; }
+.kontak-peta iframe {
+    width: 100%;
+    height: 470px;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+}
+
+
+/* ============ 6. RESPONSIVE ============ */
+@media (max-width: 992px) {
+    .berita-utama__grid,
+    .tentang__row { grid-template-columns: 1fr; }
+    .berita-lain__grid,
+    .galeri-grid { grid-template-columns: repeat(2, 1fr); }
+    .kontak-info__grid { grid-template-columns: 1fr; gap: 40px; }
+    .slider__btn--kiri  { left: 8px; }
+    .slider__btn--kanan { right: 8px; }
+}
+@media (max-width: 600px) {
+    .berita-lain__grid,
+    .galeri-grid,
+    .kontak-form__grid,
+    .tentang__foto--dua { grid-template-columns: 1fr; }
+    .berita-utama__img,
+    .slider__img { height: 260px; }
+    .tentang__foto--dua img { height: 280px; }
+}

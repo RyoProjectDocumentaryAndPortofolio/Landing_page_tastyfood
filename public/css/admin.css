@@ -1,0 +1,433 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+    width: 260px;
+    background-color: #1a1a1a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.sidebar-brand {
+    padding: 24px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    color: #ff9800;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 20px 0;
+    flex-grow: 1;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: #ccc;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+/* Icon di menu */
+.sidebar-menu a i {
+    width: 28px;
+    font-size: 16px;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.sidebar-menu li a:hover, 
+.sidebar-menu li a.active {
+    background-color: #2a2a2a;
+    color: #ff9800;
+    border-left: 4px solid #ff9800;
+}
+
+/* Badge Notif */
+.badge-notif {
+    background-color: #d9534f;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 50%;
+    margin-left: auto;
+}
+
+.logout-btn {
+    padding: 20px;
+    border-top: 1px solid #333;
+}
+
+.logout-btn button {
+    width: 100%;
+    padding: 12px;
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.logout-btn button:hover {
+    background-color: #c9302c;
+}
+
+/* === KONTEN UTAMA === */
+.main-content {
+    flex-grow: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+}
+
+.page-title {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+/* === DASHBOARD MINIMALIS === */
+.welcome-box {
+    margin-bottom: 40px;
+}
+.welcome-box h2 {
+    font-size: 24px;
+    color: #1a1a1a;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.welcome-box p {
+    color: #888;
+    font-size: 14px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+.stat-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #eaeaea;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+.stat-card:hover {
+    border-color: #ccc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.stat-header span {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.stat-header i {
+    font-size: 18px;
+    color: #999;
+}
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+}
+
+.recent-box {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+    padding: 24px;
+}
+.recent-box h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 12px;
+}
+.recent-list {
+    list-style: none;
+    padding: 0;
+}
+.recent-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f4f4f4;
+    font-size: 14px;
+    color: #444;
+    display: flex;
+    justify-content: space-between;
+}
+.recent-list li:last-child {
+    border-bottom: none;
+}
+.recent-list li span {
+    color: #888;
+    font-size: 12px;
+}
+/* === TOMBOL TAMBAH === */
+.btn-tambah {
+    background: #ff9800;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.btn-tambah:hover {
+    background: #e68a00;
+}
+
+/* === GRID GALERI ADMIN === */
+.galeri-grid-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.galeri-card-admin {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.galeri-card-admin:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+
+.galeri-card-admin img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.galeri-card-body {
+    padding: 15px;
+}
+
+.galeri-card-body h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.galeri-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-edit {
+    background: #f0f0f0;
+    color: #333;
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-edit:hover {
+    background: #e0e0e0;
+}
+
+.btn-hapus {
+    background: none;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn-hapus:hover {
+    background: #f9d6d5;
+}
+/* === FORM STYLE === */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 6px;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ff9800;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+}
+/* === LIST PESAN === */
+.pesan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.pesan-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.pesan-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.belum-dibaca {
+    border-left: 4px solid #ff9800;
+    background: #fffdf8;
+}
+.sudah-dibaca {
+    border-left: 4px solid #ccc;
+    background: #fafafa;
+}
+.pesan-subject {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+.pesan-subject h3 {
+    font-size: 16px;
+    margin: 0;
+    color: #222;
+}
+.badge-baru {
+    background: #ff9800;
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+.pesan-pengirim {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+}
+.pesan-preview {
+    font-size: 14px;
+    color: #444;
+    margin: 0;
+}
+.pesan-aksi {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.btn-lihat {
+    background: #f0f0f0;
+    color: #333;
+    padding: 6px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+.btn-lihat:hover {
+    background: #e0e0e0;
+}
+
+/* === DETAIL PESAN === */
+.pesan-detail {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #eaeaea;
+}
+.pesan-detail h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 15px;
+}
+.pesan-meta {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+}
+.pesan-meta p {
+    margin: 5px 0;
+}
+.pesan-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+}

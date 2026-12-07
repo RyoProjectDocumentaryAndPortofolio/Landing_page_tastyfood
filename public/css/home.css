@@ -1,0 +1,303 @@
+/* =====================================================================
+   public/css/home.css  —  Halaman Home "Tasty Food"
+   Daftar isi:
+   0. Variabel & Reset      5. Berita (card berita)
+   1. Komponen umum         6. Galeri (card galeri)
+   2. Hero + Navbar         7. Footer
+   3. Tentang Kami          8. Responsive
+   4. Layanan
+   ===================================================================== */
+
+
+/* ============ 0. VARIABEL & RESET ============
+   Ubah warna / font cukup di sini, semua bagian ikut berubah. */
+:root {
+    --warna-utama: #000;
+    --warna-teks: #222;
+    --warna-latar: #f4f4f4;
+    --warna-putih: #fff;
+    --warna-aksen: #f5a800;      /* "Baca selengkapnya" */
+    --warna-footer: #111;
+    --font-judul: 'Montserrat', sans-serif;
+    --font-isi: 'Poppins', sans-serif;
+    --radius: 12px;
+    --bayangan: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-isi);
+    color: var(--warna-teks);
+    line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+
+/* ============ 1. KOMPONEN UMUM ============ */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-title {
+    font-family: var(--font-judul);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--warna-utama);
+    color: var(--warna-putih);
+    font-family: var(--font-judul);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 18px 70px;
+    transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.8; }
+.btn:focus-visible,
+a:focus-visible { outline: 3px solid var(--warna-aksen); outline-offset: 2px; }
+
+
+/* ============ 2. HERO + NAVBAR ============ */
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 720px;
+    background: var(--warna-latar);
+}
+
+.hero .container { position: relative; z-index: 2; }
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding-top: 70px;
+}
+.navbar__logo {
+    font-family: var(--font-judul);
+    font-size: 32px;
+    font-weight: 800;
+}
+.navbar__menu { display: flex; gap: 32px; }
+.navbar__menu a {
+    font-family: var(--font-judul);
+    font-size: 14px;
+    text-transform: uppercase;
+}
+.navbar__menu a:hover { text-decoration: underline; }
+
+.hero__content { max-width: 620px; margin-top: 110px; }
+.hero__line { display: block; width: 90px; height: 2px; background: var(--warna-utama); margin-bottom: 28px; }
+.hero__title { font-family: var(--font-judul); line-height: 1.1; margin-bottom: 20px; }
+.hero__title-light { display: block; font-size: 56px; font-weight: 400; }
+.hero__title-bold  { display: block; font-size: 56px; font-weight: 800; }
+.hero__text { font-size: 14px; margin-bottom: 28px; }
+
+/* Gambar piring di kanan atas */
+.hero__img {
+    position: absolute;
+    top: -40px;
+    right: -6%;
+    width: 52%;
+    max-width: 780px;
+    z-index: 1;
+}
+
+
+/* ============ 3. TENTANG KAMI ============ */
+.tentang { padding: 90px 0; text-align: center; }
+.tentang .section-title { margin-bottom: 24px; font-size: 24px; }
+.tentang__text { max-width: 650px; margin: 0 auto 24px; font-size: 14px; }
+.tentang__line { display: block; width: 90px; height: 2px; background: var(--warna-utama); margin: 0 auto; }
+
+
+/* ============ 4. LAYANAN (4 kartu dengan gambar bulat) ============ */
+.layanan {
+    padding: 120px 0 70px;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url('../images/bg-layanan.jpg') center / cover no-repeat;
+    background-color: #1b2330;   /* cadangan kalau gambar belum ada */
+}
+.layanan__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.layanan-card {
+    position: relative;
+    background: var(--warna-putih);
+    border-radius: var(--radius);
+    padding: 90px 20px 30px;
+    text-align: center;
+}
+.layanan-card__img {
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--warna-putih);
+}
+.layanan-card__title {
+    font-family: var(--font-judul);
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+.layanan-card__text { font-size: 13px; }
+
+
+/* ============ 5. BERITA (CARD BERITA) ============ */
+.berita { padding: 90px 0; background: var(--warna-latar); }
+
+/* Grid 4 kolom: kartu utama makan 2 kolom x 2 baris */
+.berita__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* --- Card berita (dipakai untuk semua kartu) --- */
+.berita-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--warna-putih);
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+    overflow: hidden;
+}
+.berita-card__img { width: 100%; height: 200px; object-fit: cover; }
+.berita-card__body { padding: 18px 20px 0; }
+.berita-card__title {
+    font-family: var(--font-judul);
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+.berita-card__text { font-size: 12px; }
+
+.berita-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;            /* dorong footer ke bawah kartu */
+    padding: 16px 20px;
+}
+.berita-card__link { font-size: 12px; color: var(--warna-aksen); }
+.berita-card__link:hover { text-decoration: underline; }
+.berita-card__more { color: #999; }
+
+/* --- Variasi: kartu utama (besar) --- */
+.berita-card--utama { grid-column: span 2; grid-row: span 2; }
+.berita-card--utama .berita-card__img { height: 430px; }
+.berita-card--utama .berita-card__title { font-size: 22px; }
+.berita-card--utama .berita-card__text { font-size: 13px; }
+
+
+/* ============ 6. GALERI (CARD GALERI) ============ */
+.galeri { padding: 90px 0; background: var(--warna-putih); }
+
+.galeri__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* --- Card galeri --- */
+.galeri-card {
+    aspect-ratio: 1 / 1;         /* selalu persegi */
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+    overflow: hidden;
+}
+.galeri-card__img { width: 100%; height: 100%; object-fit: cover; }
+
+.galeri__action { text-align: center; margin-top: 70px; }
+
+
+/* ============ 7. FOOTER ============ */
+.footer { background: var(--warna-footer); color: var(--warna-putih); padding: 70px 0 20px; }
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.6fr;
+    gap: 32px;
+}
+.footer__brand { font-family: var(--font-isi); font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+.footer__about p { font-size: 12px; max-width: 340px; }
+.footer__social { display: flex; gap: 12px; margin-top: 24px; }
+.footer__social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1877f2;
+}
+.footer__social a:last-child { background: #1da1f2; }
+
+.footer__heading { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+.footer__col li { font-size: 12px; margin-bottom: 14px; }
+.footer__col a:hover { text-decoration: underline; }
+.footer__contact i { width: 24px; }
+
+.footer__copy { text-align: center; font-size: 10px; margin-top: 60px; }
+
+
+/* ============ 8. RESPONSIVE ============ */
+
+/* Tablet */
+@media (max-width: 992px) {
+    .hero { min-height: 600px; }
+    .hero__img { width: 60%; opacity: 0.35; }
+    .navbar { flex-wrap: wrap; gap: 20px; }
+
+    .layanan__grid { grid-template-columns: repeat(2, 1fr); row-gap: 100px; }
+
+    .berita__grid { grid-template-columns: repeat(2, 1fr); }
+    .berita-card--utama { grid-column: span 2; grid-row: auto; }
+    .berita-card--utama .berita-card__img { height: 320px; }
+
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .hero__title-light,
+    .hero__title-bold { font-size: 38px; }
+    .navbar__menu { flex-wrap: wrap; gap: 16px; }
+
+    .layanan__grid,
+    .berita__grid,
+    .galeri__grid { grid-template-columns: 1fr; }
+    .berita-card--utama { grid-column: auto; }
+
+    .footer__grid { grid-template-columns: 1fr; }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+}
